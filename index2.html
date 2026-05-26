@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Balonmano — Guía Interactiva para Jóvenes</title>
+<meta name="theme-color" content="#0f0f0f">
+<link rel="manifest" href="data:application/json;base64,eyJuYW1lIjoiQmFsb25tYW5vIEpvcXZlbmVzIiwic2hvcnRfbmFtZSI6IkJhbG9ubWFubyIsInN0YXJ0X3VybCI6Ii4iLCJkaXNwbGF5Ijoic3RhbmRhbG9uZSIsImJhY2tncm91bmRfY29sb3IiOiIjMGYwZjBmIiwidGhlbWVfY29sb3IiOiIjMGYwZjBmIn0=">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700;900&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Space Grotesk',sans-serif;background:#0f0f0f;color:#e0e0e0;font-size:17px;line-height:1.7}
+h1,h2,h3{font-family:'Outfit',sans-serif}
+
+/* HERO */
+.hero{min-height:50vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:3rem 1.5rem;background:radial-gradient(ellipse at center,#1a1a2e 0%,#0f0f0f 70%)}
+.hero h1{font-size:3.2rem;font-weight:900;background:linear-gradient(90deg,#ff0000,#00ffff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{font-size:1.2rem;color:#888;margin-top:.5rem}
+
+/* HOVER UNDERLINE HEADINGS */
+.hover-underline{position:relative;display:inline-block;font-size:2rem;color:#fff}
+.hover-underline::after,.hover-underline::before{content:'';position:absolute;width:100%;height:3px;background:linear-gradient(to right,#ff0000,#00ffff);left:0;transform:scaleX(0);transition:transform .4s ease-out}
+.hover-underline::after{bottom:-6px;transform-origin:right}
+.hover-underline::before{top:-6px;transform-origin:left}
+.hover-underline:hover::after,.hover-underline:hover::before{transform:scaleX(1)}
+
+/* SECTIONS */
+.section{max-width:900px;margin:0 auto;padding:3rem 1.5rem}
+.section-alt{background:#141428}
+
+/* INFO CARDS */
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;margin-top:1.5rem}
+.info-card{background:#1a1a2e;border:1px solid #2a2a4a;border-radius:16px;padding:1.5rem;transition:transform .3s,border-color .3s}
+.info-card:hover{transform:translateY(-4px);border-color:#00ffff}
+.info-card .icon{font-size:2rem;margin-bottom:.5rem}
+.info-card h3{font-size:1.2rem;margin-bottom:.4rem}
+.info-card p{font-size:.95rem;color:#aaa;line-height:1.5}
+
+/* TIROS SECTION */
+.tiro-list{display:flex;flex-direction:column;gap:1.2rem;margin-top:1.5rem}
+.tiro-item{background:#1a1a2e;border-left:4px solid #ff0000;border-radius:0 12px 12px 0;padding:1.2rem 1.5rem;transition:transform .3s,border-color .3s}
+.tiro-item:hover{transform:translateX(8px);border-color:#00ffff}
+.tiro-item h3{color:#00ffff;font-size:1.1rem}
+.tiro-item p{color:#aaa;font-size:.95rem;margin-top:.3rem}
+
+/* CAMPO */
+.campo-visual{text-align:center;margin-top:1.5rem}
+.campo-visual svg{max-width:520px;width:100%}
+
+/* JUGADORES */
+.jugadores-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-top:1.5rem}
+.jugador-card{background:#1a1a2e;border-radius:14px;padding:1.2rem;text-align:center;border:1px solid #2a2a4a;transition:border-color .3s}
+.jugador-card:hover{border-color:#ff0000}
+.jugador-card .emoji{font-size:2rem}
+.jugador-card h3{font-size:1rem;color:#fff;margin:.4rem 0 .2rem}
+.jugador-card p{font-size:.85rem;color:#aaa}
+
+/* REGLAS */
+.regla-item{display:flex;align-items:center;gap:1rem;margin-top:1rem;background:#1a1a2e;border-radius:12px;padding:1rem 1.2rem}
+.regla-item .num{background:linear-gradient(135deg,#ff0000,#00ffff);color:#fff;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.9rem;flex-shrink:0}
+
+/* QUIZ */
+.quiz-box{background:#1a1a2e;border-radius:20px;padding:2rem;border:1px solid #2a2a4a}
+.quiz-q{font-family:'Outfit',sans-serif;font-size:1.2rem;margin-bottom:1rem}
+.quiz-opts{display:flex;flex-direction:column;gap:.6rem}
+.quiz-btn{background:#0f0f0f;color:#e0e0e0;border:1px solid #333;border-radius:10px;padding:.8rem 1rem;cursor:pointer;font-family:'Space Grotesk',sans-serif;font-size:.95rem;text-align:left;transition:all .2s;min-height:44px}
+.quiz-btn:hover{border-color:#00ffff;background:#141428}
+.quiz-btn.correct{background:#0a2e0a;border-color:#2ECC71;color:#2ECC71}
+.quiz-btn.wrong{background:#2e0a0a;border-color:#E74C3C;color:#E74C3C}
+.quiz-btn:disabled{cursor:not-allowed;opacity:.7}
+.quiz-fb{text-align:center;margin-top:1rem;font-weight:700;min-height:1.5rem}
+.quiz-next{display:none;margin:1rem auto 0;background:linear-gradient(90deg,#ff0000,#00ffff);color:#fff;border:none;border-radius:10px;padding:.7rem 2rem;cursor:pointer;font-size:1rem;font-family:'Space Grotesk',sans-serif;min-height:44px}
+.quiz-next.show{display:block}
+
+/* PRISMIC */
+.prismic-link{text-align:center;padding:2rem 1.5rem;background:#0f0f0f;border-top:1px solid #1a1a2e}
+.prismic-link a{color:#00ffff;text-decoration:underline;font-weight:600}
+
+/* FOOTER */
+footer{background:#0a0a14;color:#666;text-align:center;padding:2rem 1.5rem;border-top:1px solid #1a1a2e}
+footer .author{color:#00ffff;font-weight:700;font-size:1.05rem}
+footer .motto{font-style:italic;color:#555;margin-top:.5rem;font-size:.9rem}
+
+/* PWA */
+.pwa-banner{position:fixed;bottom:0;left:0;right:0;background:#1a1a2e;color:#fff;padding:1rem;text-align:center;transform:translateY(100px);transition:transform .5s;z-index:999;display:flex;align-items:center;justify-content:center;gap:1rem;flex-wrap:wrap;border-top:1px solid #00ffff}
+.pwa-banner.show{transform:translateY(0)}
+.pwa-banner button{background:linear-gradient(90deg,#ff0000,#00ffff);color:#fff;border:none;border-radius:8px;padding:.6rem 1.5rem;font-weight:700;cursor:pointer;min-height:44px}
+.pwa-banner .close-btn{background:transparent;border:1px solid #555;color:#aaa}
+
+@media(max-width:600px){
+  .jugadores-grid{grid-template-columns:1fr}
+  .hero h1{font-size:2.2rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .hover-underline::after,.hover-underline::before,.info-card,.tiro-item{transition:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <h1>BALONMANO</h1>
+  <p>Guía interactiva para jóvenes · Todo lo que necesitas saber</p>
+</header>
+
+<main>
+  <section class="section" aria-label="Introducción">
+    <h2 class="hover-underline">📖 ¿Qué es el Balonmano?</h2>
+    <p style="margin-top:1rem;color:#bbb">El balonmano es el tercer deporte en importancia en España. De este juego hay referencias en la antigua Grecia, aunque sus orígenes modernos datan de finales del siglo XIX. Se consolidó tras la Primera Guerra Mundial: primero se jugaba con 11 jugadores (como derivación del fútbol) y luego se redujo a 7 por equipo. El equipo más laureado de la historia es el <strong style="color:#00ffff">FC Barcelona</strong>, con seis Copas de Europa.</p>
+  </section>
+
+  <section class="section section-alt" aria-label="Datos clave">
+    <h2 class="hover-underline">⚡ Datos Clave</h2>
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="icon">👥</div>
+        <h3 style="color:#00ffff">7 vs 7</h3>
+        <p>Siete jugadores por equipo en la cancha, incluyendo al portero</p>
+      </div>
+      <div class="info-card">
+        <div class="icon">🦶</div>
+        <h3 style="color:#00ffff">3 Pasos Máximo</h3>
+        <p>Solo puedes dar 3 pasos con el balón sin botarlo. Luego debes pasar o lanzar</p>
+      </div>
+      <div class="info-card">
+        <div class="icon">⏱️</div>
+        <h3 style="color:#00ffff">2 × 30 min</h3>
+        <p>Dos tiempos de 30 minutos con 10 minutos de descanso entre ellos</p>
+      </div>
+      <div class="info-card">
+        <div class="icon">🏐</div>
+        <h3 style="color:#00ffff">Balón de Cuero</h3>
+        <p>Se sujeta con las yemas de los dedos. Tamaño según categoría</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-label="Tipos de lanzamiento">
+    <h2 class="hover-underline">🎯 Tipos de Lanzamiento</h2>
+    <div class="tiro-list">
+      <div class="tiro-item">
+        <h3>🚀 Suspensión</h3>
+        <p>El jugador marca los pasos y salta en suspensión para sobrepasar a la defensa en altura, ensayando el tiro en la caída.</p>
+      </div>
+      <div class="tiro-item">
+        <h3>🦘 Salto</h3>
+        <p>El jugador salta consiguiendo más longitud y superando a la defensa por alto.</p>
+      </div>
+      <div class="tiro-item">
+        <h3>🦶 Apoyo</h3>
+        <p>El jugador mantiene al menos un pie en el suelo, pudiendo amagar el tiro y rectificar la postura hacia un lado.</p>
+      </div>
+      <div class="tiro-item">
+        <h3>💪 Cadera</h3>
+        <p>Lanzamiento desde la cadera, ocultando el balón y sorprendiendo a la defensa y al portero con un tiro desde abajo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" aria-label="El campo">
+    <h2 class="hover-underline">🏟️ El Campo</h2>
+    <div class="campo-visual">
+      <svg viewBox="0 0 440 220" role="img" aria-label="Campo de balonmano">
+        <rect x="10" y="10" width="420" height="200" rx="6" fill="#1a3a1a" stroke="#2ECC71" stroke-width="2"/>
+        <line x1="220" y1="10" x2="220" y2="210" stroke="#2ECC71" stroke-width="1.5" stroke-dasharray="5"/>
+        <circle cx="220" cy="110" r="35" fill="none" stroke="#2ECC71" stroke-width="1.5"/>
+        <rect x="10" y="55" width="55" height="110" rx="4" fill="none" stroke="#E74C3C" stroke-width="2"/>
+        <rect x="375" y="55" width="55" height="110" rx="4" fill="none" stroke="#E74C3C" stroke-width="2"/>
+        <rect x="10" y="80" width="8" height="60" fill="#FFD60A" rx="2"/>
+        <rect x="422" y="80" width="8" height="60" fill="#FFD60A" rx="2"/>
+        <text x="37" y="180" font-size="10" fill="#E74C3C" text-anchor="middle" font-family="Space Grotesk">6m</text>
+        <text x="403" y="180" font-size="10" fill="#E74C3C" text-anchor="middle" font-family="Space Grotesk">6m</text>
+        <text x="14" y="115" font-size="16">🧤</text>
+        <text x="420" y="115" font-size="16">🧤</text>
+        <text x="150" y="90" font-size="13">🤾</text>
+        <text x="150" y="140" font-size="13">🤾</text>
+        <text x="280" y="90" font-size="13">🤾</text>
+        <text x="280" y="140" font-size="13">🤾</text>
+      </svg>
+    </div>
+    <p style="text-align:center;color:#888;margin-top:1rem;font-size:.9rem">El equipo que recibe la pelota debe levantarla si viene baja, recurriendo a caídas y planchas.</p>
+  </section>
+
+  <section class="section" aria-label="El portero">
+    <h2 class="hover-underline">🧤 El Portero</h2>
+    <div class="info-card" style="border-color:#ff0000;max-width:600px;margin-top:1rem">
+      <p style="color:#ddd;font-size:1rem">Es uno de los jugadores clave. De su juego depende la seguridad defensiva del equipo. Un buen portero debe ser <strong style="color:#00ffff">rápido, ágil, con buenos reflejos y sangre fría</strong>. Además, necesita gran visión de juego, ya que casi todos los contraataques nacen de sus manos. La jugada más importante que defiende es el <strong style="color:#ff0000">penalti de 7 metros</strong>.</p>
+    </div>
+  </section>
+
+  <section class="section section-alt" aria-label="Perfil de jugadores">
+    <h2 class="hover-underline">🏃 Perfil de los Jugadores</h2>
+    <div class="jugadores-grid">
+      <div class="jugador-card">
+        <div class="emoji">🧱</div>
+        <h3>Primera Línea</h3>
+        <p>Altura entre 1,95 y 2 metros. Potentes y técnicos, defienden y atacan en el centro del área.</p>
+      </div>
+      <div class="jugador-card">
+        <div class="emoji">⚡</div>
+        <h3>Extremos</h3>
+        <p>Juegan junto a las líneas laterales. Más bajos pero con gran elasticidad para encarar la portería saltando sin ángulo.</p>
+      </div>
+      <div class="jugador-card">
+        <div class="emoji">🧤</div>
+        <h3>Portero</h3>
+        <p>Rapidez, reflejos y visión de juego. El corazón de la defensa y origen del contraataque.</p>
+      </div>
+      <div class="jugador-card">
+        <div class="emoji">🎯</div>
+        <h3>Central</h3>
+        <p>El director de orquesta. Toma decisiones y distribuye el juego ofensivo del equipo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-label="Sanciones">
+    <h2 class="hover-underline">⚖️ Árbitros y Sanciones</h2>
+    <div class="regla-item"><span class="num">1</span><p>Dos árbitros con igual autoridad vigilan la conducta de los jugadores, sobre todo en defensa.</p></div>
+    <div class="regla-item"><span class="num">2</span><p><strong style="color:#FFD60A">Exclusión 2 min:</strong> El jugador sale del terreno de juego por 2 minutos.</p></div>
+    <div class="regla-item"><span class="num">3</span><p><strong style="color:#ff0000">Descalificación:</strong> El jugador debe abandonar el partido definitivamente.</p></div>
+    <div class="regla-item"><span class="num">4</span><p><strong style="color:#ff0000">Expulsión:</strong> Sanción más grave, por conducta violenta o agresión.</p></div>
+  </section>
+
+  <section class="section section-alt" aria-label="Quiz">
+    <h2 class="hover-underline">🧠 Pon a prueba tus conocimientos</h2>
+    <div class="quiz-box" style="margin-top:1.5rem">
+      <p class="quiz-q" id="quizQ"></p>
+      <div class="quiz-opts" id="quizOpts"></div>
+      <p class="quiz-fb" id="quizFb" aria-live="polite"></p>
+      <button class="quiz-next" id="quizNext">Siguiente →</button>
+    </div>
+  </section>
+
+  <section class="prismic-link">
+    <p>🎨 Más efectos CSS increíbles en <a href="https://prismic.io/blog/css-hover-effects" target="_blank" rel="noopener">CSS Hover Effects – Prismic</a></p>
+  </section>
+</main>
+
+<footer>
+  <p class="author">Creado por: Josue Regalado Salas</p>
+  <p>Guía Interactiva de Balonmano para Jóvenes</p>
+  <p class="motto">"La diferencia entre lo imposible y lo posible está en la determinación"</p>
+</footer>
+
+<div class="pwa-banner" id="pwaBanner">
+  <span>📲 ¡Instala esta app para usarla sin internet!</span>
+  <button id="pwaInstall">Instalar</button>
+  <button class="close-btn" id="pwaClose">✕</button>
+</div>
+
+<script>
+const quizData=[
+  {q:"¿Cuántos jugadores por equipo hay en la cancha?",opts:["5","6","7","11"],ans:2},
+  {q:"¿Cuántos pasos máximos puedes dar sin botar el balón?",opts:["2","3","4","Sin límite"],ans:1},
+  {q:"¿Cuál es el equipo más laureado del balonmano mundial?",opts:["Real Madrid","FC Barcelona","PSG","THW Kiel"],ans:1},
+  {q:"¿Desde qué distancia se lanza un penalti?",opts:["5 metros","6 metros","7 metros","9 metros"],ans:2},
+  {q:"¿Qué tipo de lanzamiento oculta el balón y sorprende desde abajo?",opts:["Suspensión","Salto","Apoyo","Cadera"],ans:3}
+];
+let currentQ=0,score=0;
+function loadQuestion(){
+  const d=quizData[currentQ];
+  document.getElementById('quizQ').textContent=`${currentQ+1}. ${d.q}`;
+  const optsDiv=document.getElementById('quizOpts');optsDiv.innerHTML='';
+  document.getElementById('quizFb').textContent='';
+  document.getElementById('quizNext').classList.remove('show');
+  d.opts.forEach((o,i)=>{const b=document.createElement('button');b.className='quiz-btn';b.textContent=o;b.onclick=()=>checkAnswer(i);optsDiv.appendChild(b)});
+}
+function checkAnswer(idx){
+  const d=quizData[currentQ];const btns=document.querySelectorAll('.quiz-btn');
+  btns.forEach((b,i)=>{b.disabled=true;if(i===d.ans)b.classList.add('correct');if(i===idx&&idx!==d.ans)b.classList.add('wrong')});
+  const fb=document.getElementById('quizFb');
+  if(idx===d.ans){score++;fb.textContent='✅ ¡Correcto!';fb.style.color='#2ECC71'}
+  else{fb.textContent=`❌ Incorrecto. La respuesta era: ${d.opts[d.ans]}`;fb.style.color='#E74C3C'}
+  if(currentQ<quizData.length-1)document.getElementById('quizNext').classList.add('show');
+  else{fb.textContent+=` · Puntuación: ${score}/${quizData.length}`;document.getElementById('quizNext').classList.add('show')}
+}
+document.getElementById('quizNext').onclick=()=>{currentQ++;if(currentQ>=quizData.length){currentQ=0;score=0}loadQuestion()};
+loadQuestion();
+
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;document.getElementById('pwaBanner').classList.add('show')});
+document.getElementById('pwaInstall').onclick=async()=>{if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null}document.getElementById('pwaBanner').classList.remove('show')};
+document.getElementById('pwaClose').onclick=()=>document.getElementById('pwaBanner').classList.remove('show');
+setTimeout(()=>{if(!deferredPrompt)document.getElementById('pwaBanner').classList.add('show')},3000);
+
+if('serviceWorker'in navigator){
+  const sw=`self.addEventListener('install',e=>{e.waitUntil(caches.open('bm-j-v1').then(c=>c.addAll(['/'])))});self.addEventListener('fetch',e=>{e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request)))});`;
+  navigator.serviceWorker.register(URL.createObjectURL(new Blob([sw],{type:'application/javascript'}))).catch(()=>{});
+}
+</script>
+</body>
+</html>
